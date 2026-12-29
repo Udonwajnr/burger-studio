@@ -10,8 +10,8 @@ import { promoText } from "@/lib/order";
 import { setBagOpen, setPromo } from "@/lib/store";
 
 const PAIR = [
-  { src: "/images/menu/double-smash.png", alt: "A double cheeseburger with pickles", size: [776, 810] },
-  { src: "/images/menu/smokehouse.png", alt: "A bacon cheeseburger with red onion", size: [848, 698] },
+  { src: "/images/menu/double-smash.webp", alt: "A double cheeseburger with pickles", size: [776, 810] },
+  { src: "/images/menu/smokehouse.webp", alt: "A bacon cheeseburger with red onion", size: [848, 698] },
 ];
 
 const TONES = ["bg-leaf", "bg-paper", "bg-cheese"];

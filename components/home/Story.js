@@ -10,7 +10,7 @@ export function Story() {
         <div className="grid items-center gap-8 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-10 lg:gap-16">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl sm:aspect-[4/5]">
             <Drift scale={[1.2, 1.05]} className="absolute inset-0">
-              <Image src="/images/photos/double-smash.jpeg" alt="Double Smash burger with cheddar melting over two patties" fill sizes="(min-width: 1280px) 440px, (min-width: 640px) 38vw, 90vw" className="object-cover" />
+              <Image src="/images/photos/double-smash.webp" alt="Double Smash burger with cheddar melting over two patties" fill sizes="(min-width: 1280px) 440px, (min-width: 640px) 38vw, 90vw" className="object-cover" />
             </Drift>
           </div>
           <div>
@@ -35,7 +35,7 @@ export function Story() {
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl max-sm:order-first">
             <Drift scale={[1.15, 1.02]} className="absolute inset-0">
-              <Image src="/images/photos/garden.jpeg" alt="The Garden burger with a chickpea patty, tomato, cucumber and dill yogurt" fill sizes="(min-width: 1280px) 440px, (min-width: 640px) 38vw, 90vw" className="object-cover object-[50%_45%]" />
+              <Image src="/images/photos/garden.webp" alt="The Garden burger with a chickpea patty, tomato, cucumber and dill yogurt" fill sizes="(min-width: 1280px) 440px, (min-width: 640px) 38vw, 90vw" className="object-cover object-[50%_45%]" />
             </Drift>
           </div>
         </div>
