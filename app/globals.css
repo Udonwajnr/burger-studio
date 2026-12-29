@@ -1,26 +1,286 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Room to put things side by side: laptops, and phones or tablets on their side. */
+@custom-variant wide (@media (min-width: 64rem) or ((min-width: 40rem) and (orientation: landscape)));
+@custom-variant short (@media (max-height: 32rem) and (orientation: landscape));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-*: initial;
+  --color-cream: #ffefdc;
+  --color-paper: #fff8ee;
+  --color-cheese: #ffbc00;
+  --color-crust: #7a2106;
+  --color-char: #3d1004;
+  --color-leaf: #cfe0a3;
+  --font-display: var(--font-bowlby), "Arial Black", sans-serif;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-cream);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-char);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+button,
+summary {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-cheese);
+  color: var(--color-char);
+}
+
+/* Bowlby One has tall caps and tiny descenders, so it can be set very tight. */
+.display {
+  font-family: var(--font-display);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Burger stack: children are sized in cqw, so 100cqw is one bun wide. */
+.stack {
+  container-type: inline-size;
+  position: relative;
+}
+.stack-layer {
+  position: absolute;
+  left: 50%;
+}
+/*
+  Hero burger. It rests as a finished burger. GSAP takes --open on the stage from 0
+  to 1 and --p on each layer from 0 (docked) to 1 (apart), then back again. While
+  open, --s is the stage's scale and --d is where the docked pile currently hangs, in
+  the same units as --dy. --g is the on-screen gap between loose layers. Keeping the
+  maths here means the first paint is already correct and resizing just works.
+*/
+.hero-stage {
+  --bw: min(39svh, 84vw);
+  --g: 7.7svh;
+  --rest: 13; /* how much lower the finished burger sits, in svh */
+  --open: 0;
+  --s: 0.62;
+  --d: 0;
+  --k: calc(1 - var(--open) * (1 - var(--s)));
+  top: 42%;
+  width: var(--bw);
+  transform: translate(-50%, calc(-50% + var(--rest) * (1 - var(--open)) * 1svh)) scale(var(--k));
+}
+.hero-layer {
+  --p: 0;
+  transform: translate3d(calc(var(--p) * var(--dx) * 1cqw), calc((var(--p) * var(--dy) + (1 - var(--p)) * var(--d)) * var(--g) / var(--k)), 0)
+    rotate(calc(var(--p) * var(--r) * 1deg));
+  will-change: transform;
+}
+@variant wide {
+  .hero-stage {
+    --bw: min(58svh, 42vw);
+    --g: 10.6svh;
+    --rest: 7;
+    --s: 0.54;
+    top: 55%;
+  }
+}
+/* Small phones, then phones on their side: everything steps back to leave room for the words. */
+@media (max-height: 43rem) and (orientation: portrait) {
+  .hero-stage {
+    --bw: min(34svh, 84vw);
+    --rest: 12.5;
+  }
+}
+@media (max-height: 32rem) and (orientation: landscape) {
+  .hero-stage {
+    --bw: min(48svh, 42vw);
+    --rest: 12;
+    --s: 0.7;
+  }
+}
+.hero-glow {
+  background: radial-gradient(circle at 50% 54%, #ff9d00 0, #d9540a 17svh, #a03106 29svh, transparent 48svh);
+}
+/* Three soft wisps. Only their position and opacity change, which costs almost nothing to draw. */
+.hero-steam {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  pointer-events: none;
+}
+.hero-steam i {
+  position: absolute;
+  bottom: 0;
+  left: -9svh;
+  width: 13svh;
+  height: 30svh;
+  opacity: 0;
+  background: radial-gradient(closest-side, rgb(255 239 220 / 0.5), transparent);
+  border-radius: 50%;
+}
+.hero-steam i:nth-child(2) {
+  left: -20svh;
+}
+.hero-steam i:nth-child(3) {
+  left: 6svh;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue svg {
+    animation: scroll-cue 2.2s var(--ease-out-soft) 1.4s infinite;
+  }
+  .seal-ring {
+    transform-origin: 80px 80px;
+    animation: seal 16s linear infinite;
+  }
+  .hero-steam i {
+    animation: steam 6s ease-in-out 1.2s infinite;
+  }
+  .hero-steam i:nth-child(2) {
+    animation-delay: 3.1s;
+  }
+  .hero-steam i:nth-child(3) {
+    animation-delay: 5s;
+  }
+}
+/* The arrow drops out of its circle and comes back in at the top. */
+@keyframes scroll-cue {
+  0%,
+  35% {
+    transform: none;
+  }
+  60% {
+    transform: translateY(3rem);
+  }
+  60.01% {
+    transform: translateY(-3rem);
+  }
+  85%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes seal {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translate(0, 6svh) scale(0.6, 0.7);
+  }
+  35% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4svh, -16svh) scale(1.5, 1.15) rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-drop {
+    animation: hero-drop 1s var(--ease-out-soft) both;
+  }
+  .hero-word {
+    animation: hero-word 0.9s var(--ease-out-soft) both;
+  }
+  .bob {
+    animation: bob 6s ease-in-out infinite alternate;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ribbon {
+    animation: ribbon 45s linear infinite;
+  }
+}
+@keyframes ribbon {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes hero-drop {
+  from {
+    transform: translateY(-120svh) rotate(-14deg);
+  }
+}
+@keyframes hero-word {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes bob {
+  from {
+    transform: translateY(-10px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(12px) rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dialog panels (bag, mobile menu) */
+.sheet {
+  max-width: none;
+  max-height: none;
+  height: 100dvh;
+  margin: 0 0 0 auto;
+  transform: translateX(100%);
+  transition:
+    transform 0.45s var(--ease-out-soft),
+    overlay 0.45s allow-discrete,
+    display 0.45s allow-discrete;
+}
+.sheet[open] {
+  transform: none;
+}
+.sheet::backdrop {
+  background: rgb(61 16 4 / 0);
+  transition:
+    background 0.45s,
+    overlay 0.45s allow-discrete,
+    display 0.45s allow-discrete;
+}
+.sheet[open]::backdrop {
+  background: rgb(61 16 4 / 0.55);
+}
+@starting-style {
+  .sheet[open] {
+    transform: translateX(100%);
+  }
+  .sheet[open]::backdrop {
+    background: rgb(61 16 4 / 0);
+  }
 }
