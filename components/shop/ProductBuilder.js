@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Stepper } from "@/components/ui/Stepper";
@@ -30,6 +30,17 @@ export function ProductBuilder({ burger }) {
   const [qty, setQty] = useState(1);
   const [apart, setApart] = useState(false);
 
+  // "Take it apart" links point at the burger panel. Show the whole burger for a moment, then split it.
+  // The burger is part of the name because Next keeps recent pages around, hidden, and ids must stay unique.
+  const splitId = `split-${burger.slug}`;
+  useEffect(() => {
+    if (window.location.hash !== `#${splitId}`) return;
+    // Next doesn't always scroll here after a trip back to the home page.
+    window.scrollTo({ top: 0, behavior: "instant" });
+    const later = setTimeout(() => setApart(true), 600);
+    return () => clearTimeout(later);
+  }, [splitId]);
+
   const build = fitBuild(burger, shop.extras, picked);
   const { removed, extras, stack } = build;
   const ours = isOurs(build);
@@ -58,7 +69,7 @@ export function ProductBuilder({ burger }) {
 
   return (
     <div className="lg:grid lg:grid-cols-[1.15fr_1fr]">
-      <div className="bg-cheese lg:h-full">
+      <div id={splitId} className="bg-cheese lg:h-full">
         <div className="relative flex h-[72svh] items-center justify-center overflow-hidden pb-14 pt-16 [--apart:49svh] [--whole:42svh] [container-type:inline-size] lg:sticky lg:pb-0 lg:[--apart:70svh] lg:[--whole:52svh] lg:top-0 lg:h-svh">
           <BurgerStack ids={ids} apart={apart} maxHeight={apart ? "var(--apart)" : "var(--whole)"} maxWidth="68cqw" label={`${burger.name}, built from ${ids.length} layers`} />
           <Button variant="outline" onClick={() => setApart((a) => !a)} aria-pressed={apart} className="!absolute bottom-5 left-5 bg-cheese md:bottom-8 md:left-8">

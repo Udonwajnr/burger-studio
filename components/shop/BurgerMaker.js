@@ -44,6 +44,7 @@ export function BurgerMaker() {
   const [layers, setLayers] = useState(["bottom-bun", "top-bun"]);
   const [qty, setQty] = useState(1);
   const [problem, setProblem] = useState("");
+  const [apart, setApart] = useState(false);
   const patties = useRef(null);
 
   const options = shop.extras.filter((e) => e.available);
@@ -73,8 +74,11 @@ export function BurgerMaker() {
   return (
     <div className="lg:grid lg:grid-cols-[1.15fr_1fr]">
       <div className="bg-cheese lg:h-full">
-        <div className="flex h-[52svh] items-center justify-center overflow-hidden pt-16 [--fit:32svh] [container-type:inline-size] lg:sticky lg:top-0 lg:h-svh lg:[--fit:62svh]">
-          <BurgerStack ids={layers} maxHeight="var(--fit)" maxWidth="62cqw" label={`Your burger, ${layers.length} layers`} />
+        <div className="relative flex h-[62svh] items-center justify-center overflow-hidden pb-14 pt-16 [--apart:42svh] [--whole:32svh] [container-type:inline-size] lg:sticky lg:top-0 lg:h-svh lg:pb-0 lg:[--apart:70svh] lg:[--whole:62svh]">
+          <BurgerStack ids={layers} apart={apart} maxHeight={apart ? "var(--apart)" : "var(--whole)"} maxWidth="62cqw" label={`Your burger, ${layers.length} layers`} />
+          <Button variant="outline" onClick={() => setApart((a) => !a)} aria-pressed={apart} className="!absolute bottom-4 left-5 bg-cheese md:bottom-8 md:left-8">
+            {apart ? "Put it back" : "Take it apart"}
+          </Button>
         </div>
       </div>
 

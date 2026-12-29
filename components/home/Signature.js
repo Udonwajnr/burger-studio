@@ -27,7 +27,7 @@ export function Signature() {
           <p className="mt-5 font-display text-3xl text-cheese">{money(burger.price)}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <AddButton slug={burger.slug} variant="cheese">Add to bag</AddButton>
-            <Button href={`/menu/${burger.slug}`} variant="outlineLight">Take it apart</Button>
+            <Button href={`/menu/${burger.slug}#split-${burger.slug}`} variant="outlineLight">Take it apart</Button>
           </div>
         </div>
 
